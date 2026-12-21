@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Uncle Boi's Trash Dash</title>
+    <script type="module" crossorigin src="/assets/index-BatcFY4w.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-B10R7-xR.css">
+  </head>
+  <body>
+    <canvas id="game"></canvas>
+    <!-- "Who's driving?" (src/boot.js): shown before the town loads -->
+    <div id="drivers" class="overlay"></div>
+
+    <div id="hud" class="hidden">
+      <!-- one "seat" per player: everything about their own truck. Player 2's
+           is a copy of this one (src/player.js) -->
+      <div class="seat" data-seat="0">
+        <div class="speedo">
+          <div class="speed">0</div>
+          <div class="unit">MPH</div>
+          <div class="gear">D</div>
+        </div>
+        <div class="load">
+          <div class="icon">🗑️</div>
+          <div class="load-bar"><div class="load-fill"></div></div>
+          <div class="load-num">0/20</div>
+        </div>
+        <div class="dump-prompt hidden"><span class="btn btn-y">Y</span> DUMP</div>
+        <!-- top middle, one under the other: the quest, the time trial, (the Skyway lap clock,) the big messages -->
+        <div class="seat-top">
+          <div class="job-panel hidden">
+            <div class="job-icon">📋</div>
+            <div><div class="job-title"></div><div class="job-hint"></div></div>
+            <div class="job-count"></div>
+          </div>
+          <div class="trial hidden"><div class="t-time"></div><div class="t-info"></div></div>
+          <div class="district-banner"></div>
+        </div>
+        <div class="zone-prompt hidden"><span class="btn btn-y">Y</span> <span class="zone-label"></span></div>
+        <div class="nitro-meter hidden" title="Nitro: hold X"><div class="nitro-icon">💨</div><div class="nitro-bar"><div class="nitro-fill"></div></div><span class="btn btn-x">X</span></div>
+        <div class="snack-chip hidden"><span class="snack-icon"></span><div><div class="snack-name"></div><div class="snack-bar"><div class="snack-fill"></div></div></div></div>
+        <div class="dirt-meter" title="How dirty the truck is"><div class="dirt-icon">🧽</div><div class="dirt-bar"><div class="dirt-fill"></div></div></div>
+        <div class="minimap-box"></div>
+        <div class="map-chip"><span class="trig">⬇</span>MAP</div>
+        <div class="seat-tag">P1</div>
+      </div>
+      <div id="join-hint" class="hidden">🎮 Player 2: press <span class="btn btn-a">A</span> to join</div>
+      <div id="coins"><div class="coin"></div><span id="coin-num">0</span></div>
+      <div id="popups"></div>
+      <div id="pad-status" title="Controller"></div>
+      <div id="now-playing"></div>
+      <div id="clock"></div>
+    </div>
+
+    <div id="menu" class="hidden"></div>
+    <!-- "Route complete!", over whichever half earned it -->
+    <div class="celebrate hidden" data-seat="0"></div>
+    <div class="celebrate hidden" data-seat="1"></div>
+
+    <div id="start" class="overlay">
+      <div class="in-logo small"><div class="in-l1">UNCLE BOI'S</div><div class="in-l2">TRASH <span>DASH</span></div></div>
+      <div id="hello"></div>
+      <div class="prompt click" data-act="start">
+        <span class="btn btn-a">A</span>
+        <span class="or">or</span>
+        <span class="key">Enter</span>
+      </div>
+      <div class="credits">Music by Kevin MacLeod (incompetech.com) · CC BY 4.0</div>
+    </div>
+
+    <div id="pause" class="overlay hidden">
+      <h2>PAUSED</h2>
+      <div class="credits">Music: Kevin MacLeod (incompetech.com) · Licensed under Creative Commons: By Attribution 4.0 (creativecommons.org/licenses/by/4.0) · re-encoded</div>
+      <!-- the controls page: a labelled controller and a keyboard tab (src/ui/controls.js) -->
+      <div class="controls"></div>
+      <!-- pick with up / down and A (or Enter), or click -->
+      <div class="pause-menu">
+        <div class="menu-row pause-item" data-act="drive"><div class="icon">🚛</div><div class="txt"><div class="lab">Keep Driving</div></div></div>
+        <div class="menu-row pause-item" data-act="controls"><div class="icon">🎮</div><div class="txt"><div class="lab">Controls</div></div></div>
+        <div class="menu-row pause-item" data-act="settings"><div class="icon">⚙️</div><div class="txt"><div class="lab">Settings · Radio · Credits</div></div></div>
+        <div class="menu-row pause-item" data-act="stickers"><div class="icon">📒</div><div class="txt"><div class="lab">Sticker Book</div></div></div>
+        <div class="menu-row pause-item hidden" id="cheats-row" data-act="cheats"><div class="icon">🤫</div><div class="txt"><div class="lab">Cheats</div></div></div>
+        <div class="menu-row pause-item hidden" id="p2-leave" data-act="leave2"><div class="icon">👋</div><div class="txt"><div class="lab">Player 2 Stops Playing</div></div></div>
+        <div class="menu-row pause-item" data-act="driver"><div class="icon">🔄</div><div class="txt"><div class="lab">Switch Driver</div></div></div>
+        <!-- only in the desktop app (app/): a web page can't close itself -->
+        <div class="menu-row pause-item hidden" data-act="exit"><div class="icon">🚪</div><div class="txt"><div class="lab">Exit Game</div></div></div>
+      </div>
+      <div class="pause-hint"><span class="btn btn-a">A</span> / <span class="key">Enter</span> Choose &nbsp;·&nbsp; <span class="btn btn-b">B</span> / <span class="key">Esc</span> Back to driving</div>
+      <!-- the controls page (Controls in the list): A or B goes back to the list -->
+      <div class="menu-row pause-back sel"><div class="icon">⬅️</div><div class="txt"><div class="lab">Back</div></div></div>
+    </div>
+
+  </body>
+</html>
